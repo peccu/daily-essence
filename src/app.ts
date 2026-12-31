@@ -56,18 +56,11 @@ app.get("/opds", (c) => {
   const issues = latestIssues(30);
   const entries = issues.map((i) => `
   <entry>
-<<<<<<< HEAD
-    <title>The Daily Essence ${esc(i.issue_date)} (${esc(i.edition)})</title>
-    <id>urn:daily-essence:${i.id}</id>
-    <updated>${esc(i.issue_date)}T07:50:00+09:00</updated>
-    <summary>${esc(i.theme)}</summary>
-=======
     <title>The Daily Essence ${esc(i.issue_date)} (${esc(i.edition)} r${i.revision})</title>
     <id>urn:daily-essence:${i.id}</id>
     <updated>${esc(i.issue_date)}T07:50:00+09:00</updated>
     <summary>${esc(i.theme)}</summary>
     <author><name>The Daily Essence</name></author>
->>>>>>> c98220f (fix opds/revision titles, add test-mail command)
     <link rel="http://opds-spec.org/acquisition" type="application/epub+zip"
       href="${config.baseUrl}/opds/issues/${i.id}.epub"/>
   </entry>`).join("");
@@ -84,13 +77,6 @@ app.get("/opds", (c) => {
 app.get("/opds/issues/:file", (c) => {
   const id = Number(c.req.param("file").replace(".epub", ""));
   const art = db.query("SELECT path FROM artifacts WHERE issue_id=? AND kind='x4_epub'").get(id) as { path: string } | null;
-<<<<<<< HEAD
-  if (!art) return c.notFound();
-  const issue = getIssue(id)!;
-  return c.body(readFileSync(art.path), 200, {
-    "content-type": "application/epub+zip",
-    "content-disposition": `attachment; filename="${issue.issue_date}-daily-essence-${issue.edition}.epub"`,
-=======
   if (!art) { console.error(`opds download: no artifact for issue ${id}`); return c.notFound(); }
   const issue = getIssue(id)!;
   const bytes = readFileSync(art.path);
@@ -99,7 +85,6 @@ app.get("/opds/issues/:file", (c) => {
     "content-type": "application/epub+zip",
     "content-length": String(bytes.length),
     "content-disposition": `attachment; filename="${issue.issue_date}-daily-essence-${issue.edition}-r${issue.revision}.epub"`,
->>>>>>> c98220f (fix opds/revision titles, add test-mail command)
   });
 });
 
@@ -138,13 +123,8 @@ app.get("/", (c) => {
   <body style="font-family:sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6">
   <h1>The Daily Essence</h1>
   <p>OPDS: <code>${esc(config.baseUrl)}/opds</code></p>
-<<<<<<< HEAD
-  <h2>号</h2><ul>${issues.map((i) => `<li>${esc(i.issue_date)} ${esc(i.edition)} — ${esc(i.theme)}
-    (<a href="/opds/issues/${i.id}.epub">EPUB</a>)</li>`).join("")}</ul>
-=======
   <h2>号</h2><ul>${issues.map((i) => `<li>${esc(i.issue_date)} ${esc(i.edition)} r${i.revision} — ${esc(i.theme)}
     (<a href="${config.baseUrl}/opds/issues/${i.id}.epub">EPUB</a>)</li>`).join("")}</ul>
->>>>>>> c98220f (fix opds/revision titles, add test-mail command)
   <h2>配信</h2><ul>${deliveries.map((d) => `<li>${esc(String(d.issue_date))} ${esc(String(d.channel))}:
     ${esc(String(d.status))}${d.last_error ? ` — ${esc(String(d.last_error))}` : ""}</li>`).join("")}</ul>
   </body>`);
