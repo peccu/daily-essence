@@ -135,7 +135,13 @@ export const getIssue = (id: number) =>
 export const getItems = (issueId: number) =>
   db.query("SELECT * FROM issue_items WHERE issue_id=? ORDER BY position").all(issueId) as ItemRow[];
 export const latestIssues = (limit = 30) =>
+<<<<<<< HEAD
   db.query("SELECT * FROM issues WHERE status='published' ORDER BY issue_date DESC, edition, revision DESC LIMIT ?").all(limit) as IssueRow[];
+=======
+  db.query(`SELECT * FROM issues i WHERE status='published'
+    AND revision = (SELECT MAX(revision) FROM issues WHERE issue_date=i.issue_date AND edition=i.edition AND status='published')
+    ORDER BY issue_date DESC, edition LIMIT ?`).all(limit) as IssueRow[];
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
 export const itemByShortId = (shortId: string) =>
   db.query("SELECT * FROM issue_items WHERE short_id=? ORDER BY issue_id DESC LIMIT 1").get(shortId) as ItemRow | null;
 

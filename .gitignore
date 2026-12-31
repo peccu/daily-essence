@@ -1,6 +1,14 @@
 node_modules/
+<<<<<<< HEAD
 data/
 secrets/
 .env
 *~
 .env
+=======
+data/*
+!data/.gitkeep
+secrets/
+.env
+*~
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)

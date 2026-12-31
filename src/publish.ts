@@ -85,11 +85,37 @@ async function deliverMove(issueId: number): Promise<void> {
   const issue = getIssue(issueId)!;
   const art = db.query("SELECT path FROM artifacts WHERE issue_id=? AND kind='move_pdf'").get(issueId) as { path: string };
   try { await run([config.rmapiBin, "mkdir", config.rmapiFolder]); } catch { /* exists */ }
+<<<<<<< HEAD
   const named = join(issueDir(issueId), `${issue.issue_date}-daily-essence-${issue.edition}.pdf`);
+=======
+  const named = join(issueDir(issueId), `${issue.issue_date}-daily-essence-${issue.edition}-r${issue.revision}.pdf`);
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
   writeFileSync(named, readFileSync(art.path));
   await run([config.rmapiBin, "put", named, config.rmapiFolder]);
 }
 
+<<<<<<< HEAD
+=======
+export async function sendTestMail(to?: string): Promise<string> {
+  if (!config.smtpHost) throw new Error("SMTP_HOST not configured");
+  const dest = to ?? config.kindleEmail;
+  if (!dest) throw new Error("no recipient: pass an address or set KINDLE_EMAIL");
+  const transport = nodemailer.createTransport({
+    host: config.smtpHost, port: config.smtpPort, secure: config.smtpPort === 465,
+    auth: config.smtpUser ? { user: config.smtpUser, pass: config.smtpPass } : undefined,
+  });
+  await transport.verify();
+  const art = db.query("SELECT path FROM artifacts WHERE kind='kindle_epub' ORDER BY id DESC LIMIT 1").get() as { path: string } | null;
+  const info = await transport.sendMail({
+    from: config.smtpFrom, to: dest,
+    subject: "The Daily Essence test mail",
+    text: "SMTP test from Daily Essence. If this reached the Kindle, Send to Kindle is working.",
+    attachments: art ? [{ filename: "daily-essence-test.epub", path: art.path }] : [],
+  });
+  return `${dest} messageId=${info.messageId} attachment=${art ? "epub" : "none"}`;
+}
+
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
 async function deliverKindle(issueId: number): Promise<void> {
   const issue = getIssue(issueId)!;
   if (issue.edition !== "weekly") return;
@@ -103,7 +129,11 @@ async function deliverKindle(issueId: number): Promise<void> {
     from: config.smtpFrom, to: config.kindleEmail,
     subject: `The Daily Essence Weekly ${issue.issue_date}`,
     text: "Weekly edition attached.",
+<<<<<<< HEAD
     attachments: [{ filename: `${issue.issue_date}-daily-essence-weekly.epub`, path: art.path }],
+=======
+    attachments: [{ filename: `${issue.issue_date}-daily-essence-weekly-r${issue.revision}.epub`, path: art.path }],
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
   });
 }
 

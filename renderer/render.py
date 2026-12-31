@@ -161,7 +161,11 @@ def front_html(issue, pdf: bool) -> str:
     return f"""
     <section class="front" id="front">
       <div class="masthead-rule"></div>
+<<<<<<< HEAD
       <div class="edition-line"><span>{esc(issue['issue_date'])}・{edition_label}</span><span>Osaka</span></div>
+=======
+      <div class="edition-line"><span>{esc(issue['issue_date'])}・{edition_label} r{issue.get('revision',1)}</span><span>Osaka</span></div>
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
       <h1>The Daily Essence</h1>
       <div class="subtitle">エッセンス日報</div>
       <div class="theme">{esc(issue['theme'])}</div>
@@ -311,7 +315,11 @@ def make_cover(issue: dict, path: Path) -> None:
     for i in range(0, len(theme), 14):
         draw.text((56, y), theme[i:i + 14], font=font(44, True), fill="#173f5f")
         y += 64
+<<<<<<< HEAD
     draw.text((56, 1060), f"{issue['issue_date']}  {issue['edition']}", font=font(36), fill="#444444")
+=======
+    draw.text((56, 1060), f"{issue['issue_date']}  {issue['edition']}  r{issue.get('revision',1)}", font=font(36), fill="#444444")
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
     img.save(path)
 
 
@@ -342,7 +350,11 @@ def xhtml(title: str, body: str) -> str:
 
 
 def build_epub(issue, full_texts, out_dir: Path, filename: str) -> None:
+<<<<<<< HEAD
     book_id = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, issue['base_url'] + issue['issue_date'] + issue['edition'])}"
+=======
+    book_id = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, issue['base_url'] + issue['issue_date'] + issue['edition'] + str(issue.get('revision',1)))}"
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
     chapters: list[tuple[str, str, str]] = []  # file, title, body
     chapters.append(("front.xhtml", "表紙・目次", front_html(issue, pdf=False)))
     for item in issue["items"]:
@@ -370,7 +382,11 @@ def build_epub(issue, full_texts, out_dir: Path, filename: str) -> None:
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">{book_id}</dc:identifier>
+<<<<<<< HEAD
 <dc:title>The Daily Essence {esc(issue['issue_date'])} ({esc(issue['edition'])})</dc:title>
+=======
+<dc:title>The Daily Essence {esc(issue['issue_date'])} ({esc(issue['edition'])} r{issue.get('revision',1)})</dc:title>
+>>>>>>> c98220f (fix opds/revision titles, add test-mail command)
 <dc:language>ja</dc:language>
 <dc:creator>The Daily Essence</dc:creator>
 <meta property="dcterms:modified">{esc(issue['issue_date'])}T00:00:00Z</meta>
