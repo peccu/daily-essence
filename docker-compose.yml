@@ -1,0 +1,17 @@
+services:
+  daily-essence:
+    build: .
+    container_name: daily-essence
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Asia/Tokyo
+      DATA_DIR: /data
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./data:/data
+      - ./config:/app/config:ro
+      - ./examples:/app/examples:ro
+      # rmapi auth token (created once with `rmapi` interactive login)
+      - ~/.config/rmapi:/root/.config/rmapi
