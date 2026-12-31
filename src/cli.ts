@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { insertIssue } from "./db.ts";
 import { publishIssue, sendTestMail } from "./publish.ts";
 import { ingestAll } from "./ingest.ts";
+import { pollGithubIssues } from "./github-issues.ts";
 import { buildDailyIssue, buildWeeklyIssue } from "./editor.ts";
 import type { IssueInput } from "./types.ts";
 
@@ -29,6 +30,9 @@ switch (cmd) {
     console.log(`published weekly issue ${id}`);
     break;
   }
+  case "poll-github":
+    console.log(await pollGithubIssues());
+    break;
   case "test-mail":
     console.log("sent:", await sendTestMail(arg));
     break;
@@ -37,6 +41,6 @@ switch (cmd) {
     console.log(`republished issue ${arg}`);
     break;
   default:
-    console.log("usage: cli.ts ingest | publish-file <issue.json> | publish-daily [date] | publish-weekly [date] | test-mail [address] | republish <id>");
+    console.log("usage: cli.ts ingest | publish-file <issue.json> | publish-daily [date] | publish-weekly [date] | test-mail [address] | poll-github | republish <id>");
     process.exit(1);
 }

@@ -78,6 +78,9 @@ export const config = {
   llmProvider: process.env.LLM_PROVIDER ?? "",
   llmApiKey: process.env.LLM_API_KEY ?? "",
   llmModel: process.env.LLM_MODEL ?? "",
+  githubIssuesRepo: process.env.GITHUB_ISSUES_REPO ?? "peccu/daily-essence",
+  githubToken: process.env.GITHUB_TOKEN ?? "",
+  githubApiBase: (process.env.GITHUB_API_BASE ?? "https://api.github.com").replace(/\/$/, ""),
   feedsFile: process.env.FEEDS_FILE ?? "./config/feeds.json",
   interests: (process.env.INTERESTS ?? "agent,agents,llm,typescript,hono,postgres,sqlite,e-ink,remarkable,xteink,self-host,homelab,emacs,3d printing,scrum,review,ci,e2e,mcp,open source,software architecture,systems thinking")
     .split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),

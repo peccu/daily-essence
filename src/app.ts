@@ -4,6 +4,7 @@ import { config, type IssueInput, type Mark } from "./types.ts";
 import { db, insertIssue, latestIssues, getIssue, itemByShortId } from "./db.ts";
 import { publishIssue, deliverIssue, cleanupMove, notifyFailure } from "./publish.ts";
 import { ingestAll } from "./ingest.ts";
+import { pollGithubIssues } from "./github-issues.ts";
 import { buildDailyIssue, buildWeeklyIssue } from "./editor.ts";
 
 const app = new Hono();
@@ -150,8 +151,12 @@ async function tick(): Promise<void> {
     fired.add(k);
     try { await fn(); } catch (e) { await notifyFailure(`${key} failed: ${e}`); }
   };
+  if (Number(hhmm.slice(3)) % 10 === 0) {
+    try { await pollGithubIssues(); }
+    catch (e) { console.error("github poll failed:", e); }
+  }
   if (hhmm === "06:50") await once("ingest", async () => { await ingestAll(); });
-  if (hhmm === "07:50") await once("daily", async () => {
+  if (hhmm === "10:00") await once("daily", async () => {
     const exists = db.query("SELECT id FROM issues WHERE issue_date=? AND edition='daily' AND status='published'")
       .get(date);
     if (!exists) await publishIssue(insertIssue(await buildDailyIssue(date)));
