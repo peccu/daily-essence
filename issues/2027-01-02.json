@@ -2,24 +2,146 @@
   "issue_date": "2027-01-02",
   "edition": "daily",
   "theme": "速くなる生成と、追いつく検証・可用性の設計",
-  "day_in_brief": ["フロンティアモデルの競争は性能だけでなく、制限の有無と単価で語られ始めた。", "エージェントを速く回すほど、サンドボックス・評価・可用性が先に詰まる。"],
-  "weather": {"place": "大阪", "summary": "午前はにわか雨の可能性、午後は曇り時々晴れ", "high_c": 7, "low_c": 2, "pop_percent": 30},
-  "input_count": 101,
+  "day_in_brief": [
+    "フロンティアモデルの競争は性能だけでなく、制限の有無と単価で語られ始めた。",
+    "エージェントを速く回すほど、サンドボックス・評価・可用性が先に詰まる。"
+  ],
+  "weather": {
+    "place": "大阪",
+    "summary": "午前はにわか雨の可能性、午後は曇り時々晴れ",
+    "high_c": 7,
+    "low_c": 2,
+    "pop_percent": 30
+  },
+  "input_count": 36,
   "origin": "claude-digest",
   "items": [
-    {"section": "deep", "category": "AI / モデル競争", "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier", "source": "Latent Space", "url": "https://latent.space/p/ainews-grok-5/", "minutes": 38, "why_selected": "エージェント基盤とモデル選択の前提が変わる一報。", "question": "制限の少なさは、性能差より選定理由になるか？", "essence": ["1.8Tパラメータのloopedモデルが前世代から大きく伸び、知識労働とAI研究系の評価で上位に入った。", "ただし研究タスクの優位はGPUカーネル課題への集中が大きく、総合順位の見出しは割り引いて読む必要がある。", "Anthropicが研究用途を制限した直後だけに、制限しないこと自体が売り文句になっている。"], "watch_points": ["第三者評価の再現性", "closed betaから一般提供への移行と実単価"], "action": "モデル選定では性能表に加え、用途制限と単価を同じ表に置く。"},
-    {"section": "deep", "category": "Systems / 可用性", "title": "2027 Software Availability Predictions", "source": "TLDR / Surfing Complexity", "url": "https://surfingcomplexity.blog/2026/12/31/2027-software-availability-predictions/", "minutes": 3, "why_selected": "開発速度と障害の関係を短く予測する、実務直結の読み物。", "question": "速度を上げる施策のうち、可用性を落とすのはどれか？", "essence": ["2027年はセキュリティ起因の障害が増え、形式検証は可用性に大差を付けないという予測。", "AI生成コード自体は可用性をどちらにも動かさず、速度上昇による社内開発基盤の事故が増えるという見立て。"], "watch_points": ["予測が当たったかの年末確認"], "action": "変更速度を上げる前に、基盤側の事故検知と切り戻しを先に整える。"},
-    {"section": "deep", "category": "Agents / サンドボックス", "title": "OS sandboxing and black-box evals in a native Rust coding agent", "source": "This Week in Rust", "url": "https://ftooling.dev/blog/os-sandboxing-and-black-box-evals", "minutes": 10, "why_selected": "コーディングエージェントの隔離と評価という、監督側の設計に直結。", "question": "エージェントに渡す権限の境界は、OSレベルでどこに引けるか？", "essence": ["ネイティブRust製コーディングエージェントで、OSサンドボックスとブラックボックス評価を組み合わせる実装記。", "生成側ではなく、実行を閉じ込めて外から測る側の工夫が主題。"], "watch_points": ["サンドボックスの抜け道と評価の網羅性"], "action": "自分のエージェント実行環境でも、権限境界と外形評価を分けて点検する。"},
-    {"section": "deep", "category": "Programming / 言語", "title": "Programming languages don't die, they change places", "source": "Medium Daily Digest", "url": "https://medium.com/@miguel.f.verdasca/programming-languages-dont-die-they-change-places-02a5935fce7a", "minutes": 5, "why_selected": "言語の盛衰を場所の移動として見る視点が、技術選定の前提を整える。", "question": "いま使っている言語は、どの場所へ移りつつあるか？", "essence": ["言語の葬式が定期的に宣告されるが、実際は担う場所が移るだけだという論考。", "無料記事（星マークなし）を確認済み。"], "watch_points": ["主張を支える事例の偏り"], "action": "言語選定の議論では、人気ではなく担う場所の移動で語る。"},
-    {"section": "short", "title": "What I learnt from a year of building apps: I don't want to build apps", "source": "TLDR", "url": "https://edconway.substack.com/p/what-i-learnt-from-a-year-of-building", "note": "1年アプリを作って分かったのは、UX・バックエンド・同期の格闘自体が本題ではないということ。"},
-    {"section": "short", "title": "Try Evil-Cardputer in your browser", "source": "Reddit r/CardPuter", "url": "https://www.reddit.com/r/CardPuter/comments/1yxb3j5/try_evilcardputer_in_your_browser/", "note": "WiFi/BLE/NFC/Sub-GHzファームウェアEvil-M5Projectのブラウザ試用版の告知、17 upvotes。"},
-    {"section": "short", "title": "Unbound fields in Common Lisp", "source": "Planet Lisp / Tim Bradshaw", "url": "https://www.tfeb.org/fragments/2026/12/31/unbound-fields-in-common-lisp/", "note": "未設定を知れて既定値も返し一度だけ書けるフィールドを、CLOSのunboundスロットで作る小技。"}
+    {
+      "section": "deep",
+      "category": "AI / モデル競争",
+      "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/ainews-grok-5/",
+      "minutes": 38,
+      "why_selected": "エージェント基盤とモデル選択の前提が変わる一報。",
+      "question": "制限の少なさは、性能差より選定理由になるか？",
+      "essence": [
+        "1.8Tパラメータのloopedモデルが前世代から大きく伸び、知識労働とAI研究系の評価で上位に入った。",
+        "ただし研究タスクの優位はGPUカーネル課題への集中が大きく、総合順位の見出しは割り引いて読む必要がある。",
+        "Anthropicが研究用途を制限した直後だけに、制限しないこと自体が売り文句になっている。"
+      ],
+      "watch_points": [
+        "第三者評価の再現性",
+        "closed betaから一般提供への移行と実単価"
+      ],
+      "action": "モデル選定では性能表に加え、用途制限と単価を同じ表に置く。"
+    },
+    {
+      "section": "deep",
+      "category": "Systems / 可用性",
+      "title": "2027 Software Availability Predictions",
+      "source": "TLDR / Surfing Complexity",
+      "url": "https://surfingcomplexity.blog/2026/12/31/2027-software-availability-predictions/",
+      "minutes": 3,
+      "why_selected": "開発速度と障害の関係を短く予測する、実務直結の読み物。",
+      "question": "速度を上げる施策のうち、可用性を落とすのはどれか？",
+      "essence": [
+        "2027年はセキュリティ起因の障害が増え、形式検証は可用性に大差を付けないという予測。",
+        "AI生成コード自体は可用性をどちらにも動かさず、速度上昇による社内開発基盤の事故が増えるという見立て。"
+      ],
+      "watch_points": [
+        "予測が当たったかの年末確認"
+      ],
+      "action": "変更速度を上げる前に、基盤側の事故検知と切り戻しを先に整える。"
+    },
+    {
+      "section": "deep",
+      "category": "Agents / サンドボックス",
+      "title": "OS sandboxing and black-box evals in a native Rust coding agent",
+      "source": "This Week in Rust",
+      "url": "https://ftooling.dev/blog/os-sandboxing-and-black-box-evals",
+      "minutes": 10,
+      "why_selected": "コーディングエージェントの隔離と評価という、監督側の設計に直結。",
+      "question": "エージェントに渡す権限の境界は、OSレベルでどこに引けるか？",
+      "essence": [
+        "ネイティブRust製コーディングエージェントで、OSサンドボックスとブラックボックス評価を組み合わせる実装記。",
+        "生成側ではなく、実行を閉じ込めて外から測る側の工夫が主題。"
+      ],
+      "watch_points": [
+        "サンドボックスの抜け道と評価の網羅性"
+      ],
+      "action": "自分のエージェント実行環境でも、権限境界と外形評価を分けて点検する。"
+    },
+    {
+      "section": "deep",
+      "category": "Programming / 言語",
+      "title": "Programming languages don't die, they change places",
+      "source": "Medium Daily Digest",
+      "url": "https://medium.com/@miguel.f.verdasca/programming-languages-dont-die-they-change-places-02a5935fce7a",
+      "minutes": 5,
+      "why_selected": "言語の盛衰を場所の移動として見る視点が、技術選定の前提を整える。",
+      "question": "いま使っている言語は、どの場所へ移りつつあるか？",
+      "essence": [
+        "言語の葬式が定期的に宣告されるが、実際は担う場所が移るだけだという論考。",
+        "無料記事（星マークなし）を確認済み。"
+      ],
+      "watch_points": [
+        "主張を支える事例の偏り"
+      ],
+      "action": "言語選定の議論では、人気ではなく担う場所の移動で語る。"
+    },
+    {
+      "section": "short",
+      "title": "What I learnt from a year of building apps: I don't want to build apps",
+      "source": "TLDR",
+      "url": "https://edconway.substack.com/p/what-i-learnt-from-a-year-of-building",
+      "note": "1年アプリを作って分かったのは、UX・バックエンド・同期の格闘自体が本題ではないということ。"
+    },
+    {
+      "section": "short",
+      "title": "Try Evil-Cardputer in your browser",
+      "source": "Reddit r/CardPuter",
+      "url": "https://www.reddit.com/r/CardPuter/comments/1yxb3j5/try_evilcardputer_in_your_browser/",
+      "note": "WiFi/BLE/NFC/Sub-GHzファームウェアEvil-M5Projectのブラウザ試用版の告知、17 upvotes。"
+    },
+    {
+      "section": "short",
+      "title": "Unbound fields in Common Lisp",
+      "source": "Planet Lisp / Tim Bradshaw",
+      "url": "https://www.tfeb.org/fragments/2026/12/31/unbound-fields-in-common-lisp/",
+      "note": "未設定を知れて既定値も返し一度だけ書けるフィールドを、CLOSのunboundスロットで作る小技。"
+    }
   ],
   "non_picks": [
-    {"title": "Anthropic Just Shipped 5 MASSIVE Claude Features 等8件", "source": "Medium", "reason_code": "paid_article", "reason": "有料記事（黄色い星マーク）"},
-    {"title": "Building an internal data science agent at Pinterest / Inference in Netflix's Model Serving", "source": "Medium", "reason_code": "duplicate", "reason": "重複（過去に記録済み）"},
-    {"title": "Optimus Gen 3 / Orbital Data Centers / 2027予測各種", "source": "TLDR", "reason_code": "over_limit", "reason": "上限7件で次点"},
-    {"title": "Free 2027 Bullet Journal Planner 等", "source": "Reddit", "reason_code": "over_limit", "reason": "上限7件で次点（ガジェット短い投稿）"},
-    {"title": "Manning / MacHeist / Packt 等", "source": "各社", "reason_code": "advertisement", "reason": "広告・スポンサー"}
+    {
+      "title": "Anthropic Just Shipped 5 MASSIVE Claude Features 等8件",
+      "source": "Medium",
+      "reason_code": "paid_article",
+      "reason": "有料記事（黄色い星マーク）"
+    },
+    {
+      "title": "Building an internal data science agent at Pinterest / Inference in Netflix's Model Serving",
+      "source": "Medium",
+      "reason_code": "duplicate",
+      "reason": "重複（過去に記録済み）"
+    },
+    {
+      "title": "Optimus Gen 3 / Orbital Data Centers / 2027予測各種",
+      "source": "TLDR",
+      "reason_code": "over_limit",
+      "reason": "上限7件で次点"
+    },
+    {
+      "title": "Free 2027 Bullet Journal Planner 等",
+      "source": "Reddit",
+      "reason_code": "over_limit",
+      "reason": "上限7件で次点（ガジェット短い投稿）"
+    },
+    {
+      "title": "Manning / MacHeist / Packt 等",
+      "source": "各社",
+      "reason_code": "advertisement",
+      "reason": "広告・スポンサー"
+    }
   ]
 }
