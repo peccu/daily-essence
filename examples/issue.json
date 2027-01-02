@@ -2,20 +2,52 @@
   "issue_date": "2027-01-01",
   "edition": "daily",
   "theme": "生成の次に来るのは、検証・基盤・所有の再設計",
-  "day_in_brief": ["コード生成が増えるほど、受け皿が先に詰まる。", "抽象化の取引条件が再計算されている。"],
-  "weather": {"place": "大阪", "summary": "朝にわか雨", "high_c": 9, "low_c": 2, "pop_percent": 40},
+  "day_in_brief": [
+    "コード生成が増えるほど、受け皿が先に詰まる。",
+    "抽象化の取引条件が再計算されている。"
+  ],
+  "weather": {
+    "place": "大阪",
+    "summary": "朝にわか雨",
+    "high_c": 9,
+    "low_c": 2,
+    "pop_percent": 40
+  },
   "input_count": 85,
   "origin": "claude-digest",
   "items": [
-    {"section": "deep", "category": "Systems / 基盤", "title": "GitHub alternatives for the AI era",
-     "source": "The Pragmatic Engineer", "url": "https://blog.pragmaticengineer.com/github-alternatives-for-the-ai-era/",
-     "minutes": 6, "why_selected": "MRレビューと開発基盤への関心に直結。",
-     "question": "最初に詰まるのは生成量・レビュー量・CI・履歴のどれか？",
-     "essence": ["エージェント生成コードの急増に基盤が追いついていない、という読み。"],
-     "watch_points": ["性能主張の第三者検証"], "action": "機械に任せる判定と人間が責任を持つ判定を分ける。"},
-    {"section": "short", "title": "X4 ULTRA and X6", "source": "Reddit r/XTEINK",
-     "url": "https://www.reddit.com/r/XTEINK/comments/1yvzeho/x4_ultra_and_x6/",
-     "note": "見出しだけ置き、深追いはしない。"}
+    {
+      "section": "deep",
+      "category": "Systems / 基盤",
+      "title": "GitHub alternatives for the AI era",
+      "source": "The Pragmatic Engineer",
+      "url": "https://blog.pragmaticengineer.com/github-alternatives-for-the-ai-era/",
+      "minutes": 6,
+      "why_selected": "MRレビューと開発基盤への関心に直結。",
+      "question": "最初に詰まるのは生成量・レビュー量・CI・履歴のどれか？",
+      "essence": [
+        "エージェント生成コードの急増に基盤が追いついていない、という読み。"
+      ],
+      "watch_points": [
+        "性能主張の第三者検証"
+      ],
+      "action": "機械に任せる判定と人間が責任を持つ判定を分ける。",
+      "summary": "エージェントが生成するコード量に対し、GitHubのレビュー・CI・履歴基盤が追いつかず、代替基盤の競争が始まっているという記事。"
+    },
+    {
+      "section": "short",
+      "title": "X4 ULTRA and X6",
+      "source": "Reddit r/XTEINK",
+      "url": "https://www.reddit.com/r/XTEINK/comments/1yvzeho/x4_ultra_and_x6/",
+      "note": "見出しだけ置き、深追いはしない。"
+    }
   ],
-  "non_picks": [{"title": "有料記事の例", "source": "Medium", "reason_code": "paid_article", "reason": "有料記事（黄色い星マーク）"}]
+  "non_picks": [
+    {
+      "title": "有料記事の例",
+      "source": "Medium",
+      "reason_code": "paid_article",
+      "reason": "有料記事（黄色い星マーク）"
+    }
+  ]
 }

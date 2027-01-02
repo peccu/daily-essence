@@ -20,9 +20,9 @@ Interests: ${config.interests.join(", ")}.
 From the candidates, pick 4 deep items and 3 short notes. Write in Japanese.
 Return ONLY JSON matching: {"theme":string,"day_in_brief":string[5],
 "items":[{"section":"deep"|"short","category":string,"title":string,"source":string,"url":string,
-"why_selected":string,"question":string,"essence":string[],"watch_points":string[],"action":string,"note":string}],
+"summary":string,"why_selected":string,"question":string,"essence":string[],"watch_points":string[],"action":string,"note":string}],
 "non_picks":[{"title":string,"source":string,"url":string,"reason_code":string,"reason":string}]}
-Essence is 2-3 short paragraphs for deep items. Do not invent URLs; copy them exactly.
+Summary is 2-3 sentences of what the article says. Essence is 2-3 short paragraphs for deep items. Do not invent URLs; copy them exactly.
 Candidates:\n${JSON.stringify(candidates.slice(0, 60).map((c) => ({ title: c.title, url: c.url, source: c.source, excerpt: c.excerpt, score: c.score })))}`;
   let text = "";
   if (config.llmProvider === "anthropic") {
@@ -67,7 +67,7 @@ export async function buildDailyIssue(date = todayJst()): Promise<IssueInput> {
     day_in_brief: deep.map((c) => `${c.title}（${c.source}）`),
     items: [
       ...deep.map((c) => ({ section: "deep" as const, title: c.title, source: c.source, url: c.url,
-        why_selected: `関心キーワードと社会的評価から選定（score ${c.score ?? 0}）。`,
+        summary: c.excerpt || "", why_selected: `関心キーワードと社会的評価から選定（score ${c.score ?? 0}）。`,
         question: "自分の仕事や道具に引きつけると、何が変わるか？",
         essence: [c.excerpt || "エッセンスは未生成です。付録の全文、または原典リンクから読んでください。"],
         watch_points: ["主張の根拠は一次情報か", "自分の環境でも成り立つか"],
@@ -101,7 +101,7 @@ export function buildWeeklyIssue(date = todayJst()): IssueInput {
       section: i < 5 ? "deep" as const : "short" as const,
       category: String(r.category ?? ""), title: String(r.title), source: String(r.source),
       url: String(r.url), minutes: (r.minutes as number) ?? undefined,
-      why_selected: String(r.why_selected ?? ""), question: String(r.question ?? ""),
+      summary: String(r.summary ?? ""), why_selected: String(r.why_selected ?? ""), question: String(r.question ?? ""),
       essence: JSON.parse(String(r.essence ?? "[]")), watch_points: JSON.parse(String(r.watch_points ?? "[]")),
       action: String(r.action ?? ""), note: String(r.note ?? ""),
       full_text: String(r.full_text ?? "") || undefined,

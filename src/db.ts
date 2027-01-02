@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS issue_items(
   url TEXT NOT NULL, minutes INTEGER, why_selected TEXT NOT NULL DEFAULT '',
   question TEXT NOT NULL DEFAULT '', essence TEXT NOT NULL DEFAULT '[]',
   watch_points TEXT NOT NULL DEFAULT '[]', action TEXT NOT NULL DEFAULT '',
-  note TEXT NOT NULL DEFAULT '', full_text TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '', summary TEXT NOT NULL DEFAULT '', full_text TEXT NOT NULL DEFAULT '',
   full_text_status TEXT NOT NULL DEFAULT 'pending');
 CREATE TABLE IF NOT EXISTS non_picks(
   id INTEGER PRIMARY KEY, issue_id INTEGER NOT NULL REFERENCES issues(id) ON DELETE CASCADE,
@@ -53,6 +53,11 @@ CREATE TABLE IF NOT EXISTS runs(
 CREATE VIRTUAL TABLE IF NOT EXISTS archive_fts USING fts5(title, source, essence, full_text, content='');
 CREATE UNIQUE INDEX IF NOT EXISTS issue_items_issue_short ON issue_items(issue_id, short_id);
 `);
+{ // migration: summary column added 2027-01-02
+  const cols = db.query("PRAGMA table_info(issue_items)").all() as { name: string }[];
+  if (!cols.some((c) => c.name === "summary"))
+    db.exec("ALTER TABLE issue_items ADD COLUMN summary TEXT NOT NULL DEFAULT ''");
+}
 
 // Migration: early builds made short_id globally UNIQUE, which breaks
 // re-publishing the same issue_date as a new revision. Rebuild without it.
@@ -98,15 +103,15 @@ export function insertIssue(input: IssueInput): number {
       input.input_count ?? input.items.length, input.origin ?? "api") as { id: number };
     const issueId = row.id;
     const insItem = db.prepare(`INSERT INTO issue_items
-      (issue_id,position,short_id,section,category,title,source,url,minutes,why_selected,question,essence,watch_points,action,note,full_text,full_text_status)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+      (issue_id,position,short_id,section,category,title,source,url,minutes,why_selected,question,essence,watch_points,action,note,summary,full_text,full_text_status)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
     input.items.forEach((item, i) => {
       const essence = Array.isArray(item.essence) ? item.essence : item.essence ? [item.essence] : [];
       insItem.run(issueId, i, item.short_id ?? shortIdFor(input.issue_date, input.edition, i),
         item.section, item.category ?? "", item.title, item.source, item.url,
         item.minutes ?? null, item.why_selected ?? "", item.question ?? "",
         JSON.stringify(essence), JSON.stringify(item.watch_points ?? []),
-        item.action ?? "", item.note ?? "", item.full_text ?? "",
+        item.action ?? "", item.note ?? "", item.summary ?? "", item.full_text ?? "",
         item.full_text ? "provided" : "pending");
     });
     const insNon = db.prepare("INSERT INTO non_picks(issue_id,title,source,url,reason_code,reason) VALUES(?,?,?,?,?,?)");

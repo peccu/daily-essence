@@ -18,6 +18,7 @@ export interface IssueItemInput {
   source: string;
   url: string;
   minutes?: number;
+  summary?: string;
   why_selected?: string;
   question?: string;
   essence?: string | string[];
