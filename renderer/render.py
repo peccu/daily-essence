@@ -268,7 +268,8 @@ h3 { font-family: "Noto Sans CJK JP", sans-serif; font-size: 10.5pt; margin: 4mm
 .source-code { font-size: 8pt; font-weight: 700; color: #173f5f; }
 .source-text a { font-size: 8.5pt; word-break: break-all; }
 .source-note { font-size: 6.5pt; color: #66727d; word-break: break-all; }
-.marks { font-size: 10pt; margin-top: 1.5mm; }
+.marks { font-size: 12pt; margin-top: 2.5mm; }
+.marks a { display: inline-block; padding: 2mm 4mm; margin-right: 3mm; border: .3mm solid #b9c8d2; border-radius: 1.5mm; text-decoration: none; }
 .qr-cell { text-align: center; }
 .qr-label { font-size: 6.5pt; margin-top: 1mm; }
 .app-link { font-size: 9pt; font-weight: bold; margin: 1mm 0; }
@@ -294,6 +295,8 @@ h1 { font-size: 1.9em; } h2 { font-size: 1.45em; line-height: 1.35; }
 .qr { width: 96px; height: 96px; }
 .qr-cell { display: inline-block; text-align: center; margin-right: 8px; }
 .qr-label { font-size: .7em; }
+.marks { margin-top: .8em; font-size: 1.15em; }
+.marks a { display: inline-block; padding: .55em .9em; margin-right: .7em; border: 1px solid #999; border-radius: .4em; text-decoration: none; }
 .app-link { font-weight: bold; margin: .4em 0; }
 .edition-badge { padding: .4em .6em; margin-bottom: .6em; color: #fff; background: #173f5f; }
 .edition-badge.weekly { background: #8a3324; }

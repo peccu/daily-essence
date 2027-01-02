@@ -87,6 +87,9 @@ async function deliverMove(issueId: number): Promise<void> {
   try { await run([config.rmapiBin, "mkdir", config.rmapiFolder]); } catch { /* exists */ }
   const named = join(issueDir(issueId), `${issue.issue_date.slice(5)} ${issue.edition === "weekly" ? "WEEKLY" : "daily"} r${issue.revision}.pdf`);
   writeFileSync(named, readFileSync(art.path));
+  // Overwrite: remove the same-named document first so re-runs do not duplicate.
+  const base = named.split("/").pop()!.replace(/\.pdf$/, "");
+  try { await run([config.rmapiBin, "rm", `${config.rmapiFolder}/${base}`]); } catch { /* not there yet */ }
   await run([config.rmapiBin, "put", named, config.rmapiFolder]);
 }
 
