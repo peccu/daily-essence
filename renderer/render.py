@@ -92,12 +92,16 @@ def short_url(issue: dict, item: dict) -> str:
     return f"{issue['base_url']}/r/{item['short_id']}"
 
 
-def source_html(issue, item, qr_src: str) -> str:
+def source_html(issue, item, qr_src: str, pdf: bool = True) -> str:
+    respond_qr = qr_src.replace(".png", "-respond.png")
+    app_href = f"#app-{item['short_id']}" if pdf else f"appendix.xhtml#app-{item['short_id']}"
     return f"""
     <div class="source-box">
-      <img class="qr" src="{esc(qr_src)}" alt="原文QR"/>
+      <div class="qr-cell"><img class="qr" src="{esc(qr_src)}" alt="原文QR"/><div class="qr-label">原文</div></div>
+      <div class="qr-cell"><img class="qr" src="{esc(respond_qr)}" alt="評価QR"/><div class="qr-label">評価 ◎？→×</div></div>
       <div class="source-text">
-        <div class="source-code">{esc(item['short_id'])} ・ 原文</div>
+        <div class="source-code">{esc(item['short_id'])}</div>
+        <div class="app-link"><a href="{esc(app_href)}">付録の全文へ →</a></div>
         <a href="{esc(short_url(issue, item))}">{esc(short_url(issue, item))}</a>
         <div class="source-note">{esc(item['url'])}</div>
         <div class="marks">印: <a href="{esc(short_url(issue, item))}/mark/essence">◎</a>
@@ -124,17 +128,17 @@ def article_html(issue, item, qr_src: str, pdf: bool) -> str:
       {f'<h3>見るところ</h3><ul>{watch}</ul>' if watch else ''}
       {f'<div class="action"><strong>読後の小さな一手</strong><p>{esc(item["action"])}</p></div>' if item.get('action') else ''}
       {lines}
-      {source_html(issue, item, qr_src)}
+      {source_html(issue, item, qr_src, pdf)}
     </section>"""
 
 
-def short_html(issue, item, qr_src: str) -> str:
+def short_html(issue, item, qr_src: str, pdf: bool = True) -> str:
     return f"""
     <article class="note" id="{esc(item['short_id'])}">
       <h3>{esc(item['title'])}</h3>
       <div class="meta">{esc(item['source'])}</div>
       <p>{esc(item.get('note') or '')}</p>
-      {source_html(issue, item, qr_src)}
+      {source_html(issue, item, qr_src, pdf)}
     </article>"""
 
 
@@ -160,6 +164,7 @@ def front_html(issue, pdf: bool) -> str:
     edition_label = "朝刊" if issue["edition"] == "daily" else "週刊深掘り"
     return f"""
     <section class="front" id="front">
+      <div class="edition-badge {'weekly' if issue['edition'] == 'weekly' else 'daily'}"><span class="badge-date">{esc(issue['issue_date'][5:].replace('-', '/'))}</span><span class="badge-kind">{'週刊' if issue['edition'] == 'weekly' else '朝刊'}</span></div>
       <div class="masthead-rule"></div>
       <div class="edition-line"><span>{esc(issue['issue_date'])}・{edition_label} r{issue.get('revision',1)}</span><span>Osaka</span></div>
       <h1>The Daily Essence</h1>
@@ -191,6 +196,7 @@ def appendix_html(issue, full_texts: dict, pdf: bool) -> str:
           <div class="kicker">Appendix / {esc(item['short_id'])}</div>
           <h3>{esc(item['title'])}</h3>
           <div class="meta">{esc(item['source'])} ・ <a href="{esc(item['url'])}">{esc(item['url'])}</a></div>
+          <div class="app-link"><a href="{esc('#' + item['short_id'] if pdf else item['short_id'] + '.xhtml#' + item['short_id'])}">← エッセンスへ戻る</a></div>
           {paras}
         </article>""")
     return f"""
@@ -263,6 +269,13 @@ h3 { font-family: "Noto Sans CJK JP", sans-serif; font-size: 10.5pt; margin: 4mm
 .source-text a { font-size: 8.5pt; word-break: break-all; }
 .source-note { font-size: 6.5pt; color: #66727d; word-break: break-all; }
 .marks { font-size: 10pt; margin-top: 1.5mm; }
+.qr-cell { text-align: center; }
+.qr-label { font-size: 6.5pt; margin-top: 1mm; }
+.app-link { font-size: 9pt; font-weight: bold; margin: 1mm 0; }
+.edition-badge { display: flex; align-items: baseline; gap: 4mm; padding: 3mm 4mm; margin-bottom: 3mm; color: #ffffff; background: #173f5f; font-family: "Noto Sans CJK JP", sans-serif; }
+.edition-badge.weekly { background: #8a3324; }
+.badge-date { font-size: 26pt; font-weight: bold; line-height: 1; }
+.badge-kind { font-size: 16pt; font-weight: bold; }
 .writing { margin-top: 4mm; } .writing-label { font-family: "Noto Sans CJK JP", sans-serif; font-size: 8pt; color: #66727d; }
 .line { border-bottom: .25mm solid #c8d4dc; height: 9mm; } .line.tall { height: 13mm; }
 .lede { color: #444; } .missing { color: #8a4b2a; }
@@ -279,6 +292,13 @@ h1 { font-size: 1.9em; } h2 { font-size: 1.45em; line-height: 1.35; }
 .contents { list-style: none; padding: 0; } .contents li { margin: .55em 0; }
 .contents em { display: block; font-size: .8em; color: #555; }
 .qr { width: 96px; height: 96px; }
+.qr-cell { display: inline-block; text-align: center; margin-right: 8px; }
+.qr-label { font-size: .7em; }
+.app-link { font-weight: bold; margin: .4em 0; }
+.edition-badge { padding: .4em .6em; margin-bottom: .6em; color: #fff; background: #173f5f; }
+.edition-badge.weekly { background: #8a3324; }
+.badge-date { font-size: 2em; font-weight: bold; margin-right: .4em; }
+.badge-kind { font-size: 1.3em; font-weight: bold; }
 .source-note { font-size: .7em; color: #555; word-break: break-all; }
 .weather { border-left: 3px solid #167a7a; padding: .4em .8em; }
 .flow span { margin-right: .6em; }
@@ -324,7 +344,7 @@ def build_pdf(issue, full_texts, out_dir: Path, qr_dir: Path) -> None:
     if short:
         body.append('<section class="notes" id="short-notes"><div class="kicker">Short Notes / 短信</div>'
                     '<h2>見出しで足りるもの</h2>' +
-                    "".join(short_html(issue, i, f"qr/{i['short_id']}.png") for i in short) + "</section>")
+                    "".join(short_html(issue, i, f"qr/{i['short_id']}.png", pdf=True) for i in short) + "</section>")
     body.append(after_html(pdf=True))
     body.append(appendix_html(issue, full_texts, pdf=True))
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
@@ -363,6 +383,7 @@ def build_epub(issue, full_texts, out_dir: Path, filename: str) -> None:
         spine.append(f'<itemref idref="ch{n}"/>')
     for item in issue["items"]:
         manifest.append(f'<item id="qr-{item["short_id"]}" href="qr-{item["short_id"]}.png" media-type="image/png"/>')
+        manifest.append(f'<item id="qr-{item["short_id"]}-respond" href="qr-{item["short_id"]}-respond.png" media-type="image/png"/>')
 
     nav_items = "\n".join(f'<li><a href="{fname}">{esc(title)}</a></li>' for fname, title, _ in chapters)
     nav = xhtml("目次", f'<nav epub:type="toc" xmlns:epub="http://www.idpf.org/2007/ops"><h1>目次</h1><ol>{nav_items}</ol></nav>')
@@ -393,6 +414,7 @@ def build_epub(issue, full_texts, out_dir: Path, filename: str) -> None:
             z.writestr(f"OEBPS/{fname}", xhtml(title, body))
         for item in issue["items"]:
             z.write(out_dir / "qr" / f"{item['short_id']}.png", f"OEBPS/qr-{item['short_id']}.png")
+            z.write(out_dir / "qr" / f"{item['short_id']}-respond.png", f"OEBPS/qr-{item['short_id']}-respond.png")
 
 
 def main() -> int:
@@ -405,6 +427,8 @@ def main() -> int:
     for item in issue["items"]:
         segno.make(short_url(issue, item), error="m").save(
             qr_dir / f"{item['short_id']}.png", scale=8, border=2, dark="#111111", light="#ffffff")
+        segno.make(short_url(issue, item) + "/respond", error="m").save(
+            qr_dir / f"{item['short_id']}-respond.png", scale=8, border=2, dark="#8a3324", light="#ffffff")
         full_texts[item["short_id"]] = extract_full_text(item["url"], item.get("full_text") or "")
         print(item["short_id"], full_texts[item["short_id"]]["status"],
               len(full_texts[item["short_id"]]["text"]))

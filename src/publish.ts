@@ -85,7 +85,7 @@ async function deliverMove(issueId: number): Promise<void> {
   const issue = getIssue(issueId)!;
   const art = db.query("SELECT path FROM artifacts WHERE issue_id=? AND kind='move_pdf'").get(issueId) as { path: string };
   try { await run([config.rmapiBin, "mkdir", config.rmapiFolder]); } catch { /* exists */ }
-  const named = join(issueDir(issueId), `${issue.issue_date}-daily-essence-${issue.edition}-r${issue.revision}.pdf`);
+  const named = join(issueDir(issueId), `${issue.issue_date.slice(5)} ${issue.edition === "weekly" ? "WEEKLY" : "daily"} r${issue.revision}.pdf`);
   writeFileSync(named, readFileSync(art.path));
   await run([config.rmapiBin, "put", named, config.rmapiFolder]);
 }
@@ -167,7 +167,9 @@ export async function cleanupMove(keepDays = 7): Promise<void> {
   const cutoff = new Date(Date.now() - keepDays * 86400000).toISOString().slice(0, 10);
   for (const line of out.split("\n")) {
     const m = line.match(/(\d{4}-\d{2}-\d{2})-daily-essence-(daily|weekly)/);
-    if (m && m[1] < cutoff) {
+    const m2 = line.match(/^(\d{2}-\d{2}) (daily|WEEKLY) r\d+/);
+    const dateOf = m ? m[1] : m2 ? `${new Date().getFullYear()}-${m2[1]}` : null;
+    if (dateOf && dateOf < cutoff) {
       try { await run([config.rmapiBin, "rm", `${config.rmapiFolder}/${line.trim().split(/\s+/).pop()}`]); }
       catch (e) { console.error("cleanup", e); }
     }

@@ -107,6 +107,37 @@ app.get("/r/:shortId/mark/:mark", (c) => {
     <p><a href="${esc(item.url)}">原文を開く</a></p></body>`);
 });
 
+const MARK_LABELS = { essence: "◎ エッセンス", question: "？ 問い", try: "→ 試したい", not_for_me: "× 合わない" } as const;
+
+app.get("/r/:shortId/respond", (c) => {
+  const item = itemByShortId(c.req.param("shortId"));
+  if (!item) return c.notFound();
+  const buttons = (Object.keys(MARK_LABELS) as Mark[]).map((m) =>
+    `<button name="mark" value="${m}" style="display:block;width:100%;padding:1.1rem;margin:.6rem 0;font-size:1.3rem;border-radius:.8rem;border:1px solid #888;background:#fff">${MARK_LABELS[m]}</button>`).join("");
+  return c.html(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+    <body style="font-family:sans-serif;padding:1.5rem;max-width:480px;margin:auto">
+    <div style="color:#666">${esc(item.short_id)} ・ ${esc(item.source)}</div>
+    <h2>${esc(item.title)}</h2>
+    <form method="post">${buttons}
+    <textarea name="memo" rows="3" placeholder="メモ（任意）" style="width:100%;font-size:1rem;padding:.6rem;box-sizing:border-box"></textarea>
+    </form>
+    <p><a href="${esc(item.url)}">原文を開く</a></p></body>`);
+});
+
+app.post("/r/:shortId/respond", async (c) => {
+  const item = itemByShortId(c.req.param("shortId"));
+  if (!item) return c.notFound();
+  const form = await c.req.formData();
+  const mark = String(form.get("mark") ?? "") as Mark;
+  const memo = String(form.get("memo") ?? "").trim();
+  if (!(mark in MARK_LABELS)) return c.text("invalid mark", 400);
+  db.query("INSERT INTO feedback(short_id,mark,memo) VALUES(?,?,?)").run(item.short_id, mark, memo);
+  return c.html(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+    <body style="font-family:sans-serif;padding:2rem;text-align:center">
+    <h1>${MARK_LABELS[mark]}</h1><p>${esc(item.title)}</p>
+    ${memo ? `<p>メモ: ${esc(memo)}</p>` : ""}<p>記録しました。閉じて大丈夫です。</p></body>`);
+});
+
 app.get("/api/search", (c) => {
   const q = c.req.query("q") ?? "";
   const rows = db.query(`SELECT short_id,title,source,url,substr(full_text,1,200) AS excerpt
