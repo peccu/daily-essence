@@ -57,7 +57,7 @@ app.get("/opds", (c) => {
   const issues = latestIssues(30);
   const entries = issues.map((i) => `
   <entry>
-    <title>The Daily Essence ${esc(i.issue_date)} (${esc(i.edition)} r${i.revision})</title>
+    <title>${i.edition === "weekly" ? "The Weekly Essence" : "The Daily Essence"} ${esc(i.issue_date)} (r${i.revision})</title>
     <id>urn:daily-essence:${i.id}</id>
     <updated>${esc(i.issue_date)}T07:50:00+09:00</updated>
     <summary>${esc(i.theme)}</summary>

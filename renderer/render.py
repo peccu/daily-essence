@@ -88,6 +88,14 @@ def extract_full_text(url: str, provided: str) -> dict:
 
 
 # ---------- shared fragments ----------
+def paper_name(issue: dict) -> str:
+    return "The Weekly Essence" if issue["edition"] == "weekly" else "The Daily Essence"
+
+
+def paper_subtitle(issue: dict) -> str:
+    return "エッセンス週刊" if issue["edition"] == "weekly" else "エッセンス日報"
+
+
 def short_url(issue: dict, item: dict) -> str:
     return f"{issue['base_url']}/r/{item['short_id']}"
 
@@ -168,8 +176,8 @@ def front_html(issue, pdf: bool) -> str:
       <div class="edition-badge {'weekly' if issue['edition'] == 'weekly' else 'daily'}"><span class="badge-date">{esc(issue['issue_date'][5:].replace('-', '/'))}</span><span class="badge-kind">{'週刊' if issue['edition'] == 'weekly' else '朝刊'}</span></div>
       <div class="masthead-rule"></div>
       <div class="edition-line"><span>{esc(issue['issue_date'])}・{edition_label} r{issue.get('revision',1)}</span><span>Osaka</span></div>
-      <h1>The Daily Essence</h1>
-      <div class="subtitle">エッセンス日報</div>
+      <h1>{paper_name(issue)}</h1>
+      <div class="subtitle">{paper_subtitle(issue)}</div>
       <div class="theme">{esc(issue['theme'])}</div>
       {f'<div class="brief-box"><h2>Day in Brief</h2><ul>{brief}</ul></div>' if brief else ''}
       {weather_html}
@@ -334,9 +342,9 @@ def make_cover(issue: dict, path: Path) -> None:
                 except Exception:  # noqa: BLE001
                     continue
         return ImageFont.load_default()
-    draw.text((56, 90), "The Daily", font=font(92, True), fill="#17202a")
+    draw.text((56, 90), "The Weekly" if issue["edition"] == "weekly" else "The Daily", font=font(92, True), fill="#17202a")
     draw.text((56, 190), "Essence", font=font(92, True), fill="#17202a")
-    draw.text((58, 320), "エッセンス日報", font=font(40, True), fill="#167a7a")
+    draw.text((58, 320), paper_subtitle(issue), font=font(40, True), fill="#167a7a")
     theme = issue["theme"]
     y = 430
     for i in range(0, len(theme), 14):
@@ -359,7 +367,7 @@ def build_pdf(issue, full_texts, out_dir: Path, qr_dir: Path) -> None:
     body.append(after_html(pdf=True))
     body.append(appendix_html(issue, full_texts, pdf=True))
     doc = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
-      <title>The Daily Essence {esc(issue['issue_date'])}</title><style>{PDF_CSS}</style></head>
+      <title>{paper_name(issue)} {esc(issue['issue_date'])}</title><style>{PDF_CSS}</style></head>
       <body>{''.join(body)}</body></html>"""
     (out_dir / "move.html").write_text(doc, encoding="utf-8")
     HTML(string=doc, base_url=str(out_dir)).write_pdf(out_dir / "move.pdf")
@@ -402,7 +410,7 @@ def build_epub(issue, full_texts, out_dir: Path, filename: str) -> None:
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">{book_id}</dc:identifier>
-<dc:title>The Daily Essence {esc(issue['issue_date'])} ({esc(issue['edition'])} r{issue.get('revision',1)})</dc:title>
+<dc:title>{paper_name(issue)} {esc(issue['issue_date'])} (r{issue.get('revision',1)})</dc:title>
 <dc:language>ja</dc:language>
 <dc:creator>The Daily Essence</dc:creator>
 <meta property="dcterms:modified">{esc(issue['issue_date'])}T00:00:00Z</meta>

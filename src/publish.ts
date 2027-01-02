@@ -123,7 +123,7 @@ async function deliverKindle(issueId: number): Promise<void> {
   });
   await transport.sendMail({
     from: config.smtpFrom, to: config.kindleEmail,
-    subject: `The Daily Essence Weekly ${issue.issue_date}`,
+    subject: `The Weekly Essence ${issue.issue_date}`,
     text: "Weekly edition attached.",
     attachments: [{ filename: `${issue.issue_date}-daily-essence-weekly-r${issue.revision}.epub`, path: art.path }],
   });
